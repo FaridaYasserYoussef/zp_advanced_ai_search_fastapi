@@ -12,8 +12,8 @@ from fastapi import FastAPI, Request, File, UploadFile, Form
 from pathlib import Path
 import shutil
 
-from dotenv import load_dotenv
-load_dotenv()
+# from dotenv import load_dotenv
+# load_dotenv()
 
 app = FastAPI()
 CAT_PROCESSING_STATE = {}

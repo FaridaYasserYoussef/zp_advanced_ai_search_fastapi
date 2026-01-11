@@ -13,8 +13,9 @@ import json
 from json_repair import repair_json
 
 INDEX_NAME = "product_specs_index"
-from dotenv import load_dotenv
-load_dotenv()
+
+# from dotenv import load_dotenv
+# load_dotenv()
 
 es = Elasticsearch(
     os.getenv("ES_LINK"),
