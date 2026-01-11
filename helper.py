@@ -48,7 +48,9 @@ def fetch_master_keys(category_id, data_path):
     specs, skus, p_names, _ = fetch_items_from_parquet(data_path, str(category_id))
     df_summary = build_spec_summary_dataframe(specs)
     df_summary = df_summary[df_summary['unique_value_count'] > 1]
-
+    if df_summary.empty:
+        raise Exception(f"All keys for category {category_id} have single unique values")
+    print(df_summary)
     raw_key_list = sorted(list(df_summary["spec_key"]))
     clusters = cluster_by_head_word (raw_key_list)
     master_keys = [c["master_key"] for c in clusters]
@@ -282,7 +284,7 @@ def build_spec_summary_dataframe(specs_list):
         by="key_frequency",
         ascending=False
     ).reset_index(drop=True)
-
+    print(df)
     return df
 
 
