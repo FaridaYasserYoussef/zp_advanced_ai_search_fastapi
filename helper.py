@@ -506,6 +506,7 @@ def get_possible_categories():
             "sku_count": bucket["sku_count"]["doc_count"]
         }
         for bucket in response["aggregations"]["categories"]["buckets"]
+        if bucket["sku_count"]["doc_count"] > 0
     ]
     print("results: ", results)
     return results

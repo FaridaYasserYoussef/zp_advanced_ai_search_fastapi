@@ -12,8 +12,8 @@ from fastapi import FastAPI, Request, File, UploadFile, Form
 from pathlib import Path
 import shutil
 
-# from dotenv import load_dotenv
-# load_dotenv()
+from dotenv import load_dotenv
+load_dotenv()
 
 app = FastAPI()
 CAT_PROCESSING_STATE = {}
@@ -63,13 +63,13 @@ def get_all_possible_categories():
     
 @app.post("/get_master_keys")
 async def get_master_keys(request: Request):
-    try:
-        data = await request.json()
-        master_keys = fetch_master_keys(data["category_id"], DATA_PATH)
-        # master_keys = fetch_master_keys(data["category_id"], "products.parquet")
-        return {"detail" : "success", "master_keys": master_keys}
-    except Exception as e:
-        return {"detail": "fail", "message": str(e)}
+    # try:
+    data = await request.json()
+    master_keys = fetch_master_keys(data["category_id"], DATA_PATH)
+    # master_keys = fetch_master_keys(data["category_id"], "products.parquet")
+    return {"detail" : "success", "master_keys": master_keys}
+    # except Exception as e:
+    #     return {"detail": "fail", "message": str(e)}
     
 
 @app.post("/get_cleaned_values")
