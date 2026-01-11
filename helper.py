@@ -13,7 +13,8 @@ import json
 from json_repair import repair_json
 
 INDEX_NAME = "product_specs_index"
-
+from dotenv import load_dotenv
+load_dotenv()
 
 es = Elasticsearch(
     os.getenv("ES_LINK"),
@@ -43,7 +44,7 @@ def fetch_master_keys(category_id, data_path):
         category_path = rows.iloc[0]
         print(f"Category Path: {category_path}")
     
-    specs, skus, p_names = fetch_items_from_parquet(data_path, str(category_id))
+    specs, skus, p_names, _ = fetch_items_from_parquet(data_path, str(category_id))
     df_summary = build_spec_summary_dataframe(specs)
     df_summary = df_summary[df_summary['unique_value_count'] > 1]
 
@@ -399,9 +400,14 @@ Return only the final cleaned list of normalized values.
 
 def fetch_products(key, cleaned_value, category_id):
     lv = get_values_for_key(key, int(category_id))
+    print("lv: ", lv)
     res, _, _ = GPT_value_matcher(cleaned_value, str(lv))
+    print("res: ", res)
+
     matched = json.loads(repair_json(res))["matched_values"]
+    print("matched: ", matched)
     hits = filter_by_key_values_or(key, matched, category_id)
+    print("hits are ", hits)
     outputs = fetch_products_by_skus(hits)
     return outputs
 
@@ -500,7 +506,7 @@ def get_possible_categories():
         }
         for bucket in response["aggregations"]["categories"]["buckets"]
     ]
-
+    print("results: ", results)
     return results
 
 

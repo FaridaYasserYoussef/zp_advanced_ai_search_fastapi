@@ -12,8 +12,8 @@ from fastapi import FastAPI, Request, File, UploadFile, Form
 from pathlib import Path
 import shutil
 
-# from dotenv import load_dotenv
-# load_dotenv()
+from dotenv import load_dotenv
+load_dotenv()
 
 app = FastAPI()
 CAT_PROCESSING_STATE = {}
@@ -56,24 +56,26 @@ def startup():
 def get_all_possible_categories():
     try:
         possible_categories = get_possible_categories()
+        print(possible_categories)
         return {"detail" : "success", "all_categories": possible_categories}
     except Exception as e:
         return {"detail": "fail", "message": str(e)}
     
 @app.post("/get_master_keys")
-def get_master_keys(request: Request):
+async def get_master_keys(request: Request):
     try:
-        data = request.json()
+        data = await request.json()
         master_keys = fetch_master_keys(data["category_id"], DATA_PATH)
+        # master_keys = fetch_master_keys(data["category_id"], "products.parquet")
         return {"detail" : "success", "master_keys": master_keys}
     except Exception as e:
         return {"detail": "fail", "message": str(e)}
     
 
 @app.post("/get_cleaned_values")
-def get_cleaned_values(request: Request):
+async def get_cleaned_values(request: Request):
     try:
-        data = request.json()
+        data = await request.json()
         cleaned_values = fetch_cleaned_values(data["key"], data["category_id"])
         return {"detail" : "success", "cleaned_values": cleaned_values}
     except Exception as e:
@@ -81,10 +83,11 @@ def get_cleaned_values(request: Request):
     
 
 @app.post("/get_products")
-def get_products(request: Request):
+async def get_products(request: Request):
     try:
-        data = request.json()
+        data = await request.json()
         products = fetch_products(data["key"], data["value"], data["category_id"])
+        print(products)
         return {"detail" : "success", "products": products}
     except Exception as e:
         return {"detail": "fail", "message": str(e)}
