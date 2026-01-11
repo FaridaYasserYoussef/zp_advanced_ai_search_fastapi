@@ -36,7 +36,7 @@ def category_exists(category_id):
 
 def fetch_master_keys(category_id, data_path):
     cat_df=pd.read_csv("category_id_to_path_table.csv")
-    rows = cat_df.loc[cat_df["cat_ids"] == category_id, "paths"]
+    rows = cat_df.loc[cat_df["cat_ids"] == int(category_id), "paths"]
 
     if rows.empty:
         category_path = ""
