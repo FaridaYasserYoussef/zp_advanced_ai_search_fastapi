@@ -125,7 +125,8 @@ Output in json format:
     },
 
     ]
-
+    print("master keys SYS_Info: ", SYS_Info)
+    print("master keys USER_PROMPT: ", USER_PROMPT)
     completion = client.chat.completions.create(
     #model="gpt-35-turbo-16k",  
     #model="gpt-4.1-nano",
@@ -383,7 +384,8 @@ Return only the final cleaned list of normalized values.
     },
 
     ]
-
+    print("SYS_Info: ", SYS_Info)
+    print("USER_PROMPT: ", USER_PROMPT)
     completion = client.chat.completions.create(
     #model="gpt-35-turbo-16k",  
     #model="gpt-4.1-nano",
