@@ -79,6 +79,7 @@ def fetch_master_keys(category_id, data_path):
     cleaned_keys, prompt_tokens, completion_tokens = GPT_clean_Keys(str(master_keys),category_path)
     master_keys = json.loads(repair_json(cleaned_keys))["cleaned_keys"]
     master_keys=check_master_keys_null(master_keys, int(category_id))
+    master_keys = list(set(master_keys))
     return master_keys
 
     
